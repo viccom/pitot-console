@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-accent="teal" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alerts · Pitot Console</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="alerts">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">跳转到主要内容</a>
+  <div class="app">
+    <aside class="rail" id="rail" aria-label="Primary navigation"></aside>
+    <div class="rail-backdrop" id="rail-backdrop"></div>
+    <div class="workspace">
+      <header class="topbar" id="topbar"></header>
+      <main class="main" id="main">
+        <div class="page-header">
+          <div class="page-heading">
+            <div class="eyebrow"><span data-i18n="page.alerts"></span><span>/</span><span data-i18n="alerts.rules"></span></div>
+            <h1 class="page-title" data-i18n="alerts.title"></h1>
+            <p class="page-description" data-i18n="alerts.description"></p>
+          </div>
+          <div class="page-actions">
+            <button class="btn primary" type="button" data-toast-key="common.staticNote"><span data-icon="plus"></span><span data-i18n="alerts.newRule"></span></button>
+          </div>
+        </div>
+
+        <div class="summary-strip" aria-label="Alert summary">
+          <div class="summary-card">
+            <div>
+              <div class="summary-label" data-i18n="alerts.firing"></div>
+              <div class="summary-value">1</div>
+            </div>
+            <div class="summary-icon danger"><span data-icon="bell"></span></div>
+          </div>
+          <div class="summary-card">
+            <div>
+              <div class="summary-label" data-i18n="alerts.pending"></div>
+              <div class="summary-value">1</div>
+            </div>
+            <div class="summary-icon warning"><span data-icon="clock"></span></div>
+          </div>
+          <div class="summary-card">
+            <div>
+              <div class="summary-label" data-i18n="alerts.resolved"></div>
+              <div class="summary-value">12</div>
+            </div>
+            <div class="summary-icon success"><span data-icon="check"></span></div>
+          </div>
+        </div>
+
+        <div class="card rule-list-card">
+          <div style="padding:0 12px">
+            <div class="tabs" data-tab-group="alerts" role="tablist" aria-label="Alerts view">
+              <button class="tab active" type="button" data-tab="rules" role="tab" aria-selected="true" data-i18n="alerts.rules"></button>
+              <button class="tab" type="button" data-tab="history" role="tab" aria-selected="false" data-i18n="alerts.history"></button>
+            </div>
+          </div>
+
+          <div data-tab-panel="alerts:rules">
+            <div class="result-table-wrap">
+              <table class="data-table" aria-label="Alert rules">
+                <thead>
+                  <tr>
+                    <th data-i18n="alerts.rule"></th>
+                    <th data-i18n="alerts.scope"></th>
+                    <th data-i18n="alerts.expression"></th>
+                    <th data-i18n="alerts.lastFired"></th>
+                    <th data-i18n="alerts.delivery"></th>
+                    <th data-i18n="alerts.enabled"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="rule-row selected" data-rule-index="0" tabindex="0">
+                    <td><div class="rule-name">Checkout errors</div><div class="rule-desc">Error rate &gt; 5% and throughput &gt; 10/s</div></td>
+                    <td class="mono">shop / checkout</td>
+                    <td><div class="rule-expression">error_rate &gt; 0.05 &amp;&amp; throughput &gt; 10</div></td>
+                    <td data-i18n="alerts.rule1Last"></td>
+                    <td><span class="badge success"><span class="badge-dot"></span><span data-i18n="alerts.sent"></span></span></td>
+                    <td><label class="toggle"><input type="checkbox" checked><span class="toggle-track"></span><span class="badge danger" data-i18n="alerts.firingBadge"></span></label></td>
+                  </tr>
+                  <tr class="rule-row" data-rule-index="1" tabindex="0">
+                    <td><div class="rule-name">Payment p95 latency</div><div class="rule-desc">p95 &gt; 700ms for 2 minutes</div></td>
+                    <td class="mono">shop / payments</td>
+                    <td><div class="rule-expression">p95_latency &gt; 700</div></td>
+                    <td data-i18n="alerts.rule2Last"></td>
+                    <td><span class="badge success"><span class="badge-dot"></span><span data-i18n="alerts.sent"></span></span></td>
+                    <td><label class="toggle"><input type="checkbox" checked><span class="toggle-track"></span><span class="badge success" data-i18n="alerts.quietValue"></span></label></td>
+                  </tr>
+                  <tr class="rule-row" data-rule-index="2" tabindex="0">
+                    <td><div class="rule-name">Traffic drop</div><div class="rule-desc">Traffic down 40% from baseline</div></td>
+                    <td class="mono">all namespaces</td>
+                    <td><div class="rule-expression">throughput &lt; baseline * 0.6</div></td>
+                    <td data-i18n="alerts.rule3Last"></td>
+                    <td><span class="muted">—</span></td>
+                    <td><label class="toggle"><input type="checkbox"><span class="toggle-track"></span><span class="badge" data-i18n="alerts.disabledValue"></span></label></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div data-tab-panel="alerts:history" hidden>
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="alerts.history"></h2>
+                <p class="card-subtitle" data-i18n="alerts.historyDesc"></p>
+              </div>
+              <span class="badge"><span data-i18n="alerts.resolved"></span> 12</span>
+            </div>
+            <div class="result-table-wrap">
+              <table class="data-table" aria-label="Alert history">
+                <thead>
+                  <tr>
+                    <th data-i18n="alerts.state"></th>
+                    <th data-i18n="alerts.historyRule"></th>
+                    <th data-i18n="alerts.historyScope"></th>
+                    <th data-i18n="alerts.historyValue"></th>
+                    <th data-i18n="alerts.historyFired"></th>
+                    <th data-i18n="alerts.historyResolved"></th>
+                    <th data-i18n="alerts.historyDelivery"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge danger"><span class="badge-dot"></span><span data-i18n="alerts.firingBadge"></span></span></td>
+                    <td>Checkout errors</td>
+                    <td class="mono">shop / checkout</td>
+                    <td class="mono">9.3%</td>
+                    <td class="mono nowrap">14:30:58</td>
+                    <td class="mono muted">—</td>
+                    <td><span class="badge success" data-i18n="alerts.sent"></span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge success"><span class="badge-dot"></span><span data-i18n="alerts.resolvedBadge"></span></span></td>
+                    <td>Payment p95 latency</td>
+                    <td class="mono">shop / payments</td>
+                    <td class="mono">412 ms</td>
+                    <td class="mono nowrap">13:12:04</td>
+                    <td class="mono nowrap">13:44:19</td>
+                    <td><span class="badge success" data-i18n="alerts.sent"></span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge success"><span class="badge-dot"></span><span data-i18n="alerts.resolvedBadge"></span></span></td>
+                    <td>Traffic drop</td>
+                    <td class="mono">all namespaces</td>
+                    <td class="mono">-8%</td>
+                    <td class="mono nowrap">10:20:00</td>
+                    <td class="mono nowrap">10:45:00</td>
+                    <td><span class="badge warning">suppressed</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <h2 class="section-title" data-i18n="alerts.edit"></h2>
+            <div class="section-hint" data-i18n="alerts.ruleSelectHint"></div>
+          </div>
+          <div style="display:flex;gap:7px">
+            <button class="btn" type="button" data-toast-key="common.staticNote"><span data-icon="sliders"></span><span data-i18n="alerts.templates"></span></button>
+            <button class="btn primary" type="button" data-action="save-rule"><span data-icon="save"></span><span data-i18n="alerts.saveRule"></span></button>
+          </div>
+        </div>
+
+        <div class="editor-grid" id="rule-editor">
+          <section class="card" aria-label="Rule editor form">
+            <div class="card-body">
+              <div class="form-grid">
+                <label class="field span-2">
+                  <span class="label" data-i18n="alerts.ruleName"></span>
+                  <input class="input" id="rule-name" value="Checkout errors">
+                </label>
+                <label class="field span-2">
+                  <span class="label" data-i18n="alerts.descriptionLabel"></span>
+                  <input class="input" id="rule-description" value="Error rate > 5% and throughput > 10/s">
+                </label>
+                <label class="field">
+                  <span class="label" data-i18n="alerts.namespace"></span>
+                  <input class="input mono" id="rule-namespace" value="shop">
+                </label>
+                <label class="field">
+                  <span class="label" data-i18n="alerts.service"></span>
+                  <input class="input mono" id="rule-service" value="checkout">
+                </label>
+                <label class="field span-2">
+                  <span class="label" data-i18n="alerts.expression"></span>
+                  <textarea class="textarea mono" id="rule-expression" rows="2">error_rate > 0.05 && throughput > 10</textarea>
+                  <span class="help success"><span data-icon="check"></span> <span data-i18n="alerts.percentHint"></span></span>
+                </label>
+              </div>
+
+              <div class="form-section" data-i18n="alerts.templates"></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="chip" type="button" data-toast-key="common.staticNote" data-i18n="alerts.template1"></button>
+                <button class="chip" type="button" data-toast-key="common.staticNote" data-i18n="alerts.template2"></button>
+                <button class="chip" type="button" data-toast-key="common.staticNote" data-i18n="alerts.template3"></button>
+                <button class="chip" type="button" data-toast-key="common.staticNote" data-i18n="alerts.template4"></button>
+              </div>
+
+              <div class="form-section" data-i18n="alerts.timing"></div>
+              <div class="form-grid">
+                <label class="field">
+                  <span class="label" data-i18n="alerts.hold"></span>
+                  <input class="input mono" value="60s">
+                </label>
+                <label class="field">
+                  <span class="label" data-i18n="alerts.cooldown"></span>
+                  <input class="input mono" value="5m">
+                </label>
+                <label class="field">
+                  <span class="label" data-i18n="alerts.repeat"></span>
+                  <input class="input mono" value="1h">
+                </label>
+                <div class="field" style="justify-content:flex-end">
+                  <label class="toggle"><input type="checkbox"><span class="toggle-track"></span><span data-i18n="alerts.notifyResolve"></span></label>
+                  <span class="help" data-i18n="alerts.notifyResolveHint"></span>
+                </div>
+              </div>
+
+              <div class="form-section" data-i18n="alerts.notifications"></div>
+              <div class="form-grid">
+                <label class="field span-2">
+                  <span class="label" data-i18n="alerts.email"></span>
+                  <input class="input" value="oncall@acme.dev, payments@acme.dev">
+                  <span class="help" data-i18n="alerts.emailHint"></span>
+                </label>
+                <label class="field span-2">
+                  <span class="label" data-i18n="alerts.webhook"></span>
+                  <input class="input mono" value="https://hooks.acme.dev/pitot/checkout">
+                  <span class="help" data-i18n="alerts.webhookHint"></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <aside class="card dry-run-card" aria-label="Dry run">
+            <div class="dry-run-head">
+              <div>
+                <h2 class="card-title" id="dry-run-title" data-i18n="alerts.dryRunFor"></h2>
+                <p class="card-subtitle" data-i18n="alerts.dryRunHint"></p>
+              </div>
+              <span class="badge outline" data-i18n="alerts.testSaved"></span>
+            </div>
+            <div class="card-body" style="padding-top:10px">
+              <div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--text-3);margin-bottom:3px">
+                <span data-i18n="alerts.lastRun"></span>
+                <span data-i18n="alerts.dryRunMeta"></span>
+              </div>
+              <div id="dry-run-rows">
+                <div class="dry-run-row">
+                  <div><div class="dry-run-service">checkout</div><div class="dry-run-detail">error_rate 9.3% · throughput 1,284/s</div></div>
+                  <span class="badge danger" data-i18n="alerts.wouldFire"></span>
+                </div>
+                <div class="dry-run-row">
+                  <div><div class="dry-run-service">cart</div><div class="dry-run-detail">error_rate 1.1% · throughput 842/s</div></div>
+                  <span class="badge success" data-i18n="alerts.quietResult"></span>
+                </div>
+                <div class="dry-run-row">
+                  <div><div class="dry-run-service">payments</div><div class="dry-run-detail" data-i18n="alerts.noDataReason"></div></div>
+                  <span class="badge" data-i18n="alerts.noData"></span>
+                </div>
+              </div>
+              <div class="rule-health">
+                <div class="health-row">
+                  <span class="badge success"><span data-icon="shield"></span><span data-i18n="alerts.healthOk"></span></span>
+                  <span class="muted"><span data-i18n="alerts.nextEval"></span> · <span class="mono">12s</span></span>
+                </div>
+                <div class="help" data-i18n="alerts.healthHint"></div>
+                <div class="health-row">
+                  <span class="muted" data-i18n="alerts.notifyEstimate"></span>
+                  <span class="muted" data-i18n="alerts.notifyEstimateValue"></span>
+                </div>
+              </div>
+              <div class="dry-run-foot">
+                <button class="btn primary" type="button" style="width:100%" data-action="test-rule"><span data-icon="play"></span><span data-i18n="alerts.test"></span></button>
+                <div class="notice success" style="margin-top:10px;padding:8px 9px">
+                  <span data-icon="check"></span>
+                  <div>
+                    <div style="font-weight:650" data-i18n="alerts.deliveryOk"></div>
+                    <div class="help" data-i18n="alerts.deliveryLimit"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

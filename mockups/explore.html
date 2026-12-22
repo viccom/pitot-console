@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-accent="teal" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore · Pitot Console</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="explore">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">跳转到主要内容</a>
+  <div class="app">
+    <aside class="rail" id="rail" aria-label="Primary navigation"></aside>
+    <div class="rail-backdrop" id="rail-backdrop"></div>
+    <div class="workspace">
+      <header class="topbar" id="topbar"></header>
+      <main class="main" id="main">
+        <div class="page-header">
+          <div class="page-heading">
+            <div class="eyebrow"><span data-i18n="page.explore"></span><span>/</span><span class="mono">spans</span></div>
+            <h1 class="page-title" data-i18n="explore.title"></h1>
+            <p class="page-description" data-i18n="explore.description"></p>
+          </div>
+          <div class="page-actions">
+            <button class="btn" type="button" data-toast-key="common.staticNote"><span data-icon="sliders"></span><span data-i18n="explore.format"></span></button>
+            <button class="btn" type="button" data-action="save-query"><span data-icon="save"></span><span data-i18n="explore.save"></span></button>
+            <button class="btn primary" type="button" data-action="run-query"><span data-icon="play"></span><span data-i18n="explore.run"></span></button>
+          </div>
+        </div>
+
+        <div class="investigation-bar" aria-label="Investigation context">
+          <span class="investigation-label"><span data-icon="route"></span><span data-i18n="trail.investigation"></span></span>
+          <div class="investigation-trail">
+            <a class="trail-node" href="dashboard.html">Checkout Overview</a>
+            <span class="trail-arrow">›</span>
+            <span class="trail-node current" data-i18n="nav.explore"></span>
+          </div>
+          <div class="investigation-carried">
+            <span class="section-hint" data-i18n="trail.carried"></span>
+            <span class="chip active">$namespace=shop</span>
+            <span class="chip active">$service=checkout</span>
+            <span class="chip">1h</span>
+            <button class="btn sm" type="button" data-toast-key="common.staticNote" data-i18n="trail.pin"></button>
+            <button class="btn subtle sm" type="button" data-toast-key="common.staticNote" data-i18n="trail.clear"></button>
+          </div>
+        </div>
+
+        <div class="explore-toolbar">
+          <div class="segmented" data-tab-group="explore" role="tablist" aria-label="Query mode">
+            <button class="active" type="button" data-tab="query" role="tab" aria-selected="true" data-i18n="explore.query"></button>
+            <button type="button" data-tab="builder" role="tab" aria-selected="false" data-i18n="explore.builder"></button>
+            <button type="button" data-tab="sql" role="tab" aria-selected="false" data-i18n="explore.sql"></button>
+          </div>
+          <span class="chip active"><span data-icon="database"></span><span data-i18n="explore.source"></span></span>
+          <span class="chip"><span data-icon="clock"></span><span data-i18n="explore.window"></span></span>
+          <span class="chip"><span data-icon="filter"></span><span>service = checkout</span></span>
+          <span class="toolbar-spacer"></span>
+          <span class="badge success"><span class="badge-dot"></span><span data-i18n="explore.statusOk"></span></span>
+        </div>
+
+        <div class="explore-layout">
+          <div>
+            <section class="card editor-card" aria-label="Query editor">
+              <div class="card-header">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span class="badge accent">PitotQL</span>
+                  <span class="card-subtitle" style="margin:0">spans · checkout</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <span class="kbd">⌘Enter</span>
+                  <button class="icon-btn" type="button" data-action="copy-query" aria-label="Copy query" data-i18n-aria-label="explore.copyQuery"><span data-icon="copy"></span></button>
+                </div>
+              </div>
+
+              <div data-tab-panel="explore:query">
+                <div class="editor" id="query-code" aria-label="PitotQL query">
+                  <div class="code-line"><span class="line-no">1</span><span class="code-text"><span class="tok-keyword">spans</span> <span class="tok-op">|</span> <span class="tok-keyword">where</span> <span class="tok-field">service</span> <span class="tok-op">=</span> <span class="tok-string">"checkout"</span> <span class="tok-keyword">and</span> <span class="tok-field">status</span> <span class="tok-op">=</span> <span class="tok-string">"error"</span></span></div>
+                  <div class="code-line"><span class="line-no">2</span><span class="code-text"><span class="tok-op">|</span> <span class="tok-keyword">summarize</span> <span class="tok-number">count</span>() <span class="tok-keyword">by</span> <span class="tok-field">service</span>, <span class="tok-field">operation</span></span></div>
+                  <div class="code-line"><span class="line-no">3</span><span class="code-text"><span class="tok-op">|</span> <span class="tok-keyword">top</span> <span class="tok-number">10</span></span></div>
+                  <div class="code-line"><span class="line-no">4</span><span class="code-text"><span class="tok-comment">-- 1 notice · status = error matches STATUS_CODE_ERROR</span></span></div>
+                </div>
+                <div class="editor-footer">
+                  <span data-i18n="explore.notice"></span>
+                  <span class="mono" data-i18n="explore.shortcutFormat"></span>
+                </div>
+              </div>
+
+              <div data-tab-panel="explore:builder" hidden>
+                <div class="card-body">
+                  <div class="notice info" style="margin-bottom:12px"><span data-icon="info"></span><span data-i18n="explore.builderHint"></span></div>
+                  <div class="form-grid">
+                    <div class="field span-2">
+                      <span class="label" data-i18n="explore.builderSource"></span>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button class="chip active" type="button">spans</button>
+                        <button class="chip" type="button">logs</button>
+                        <button class="chip" type="button">metrics</button>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <span class="label" data-i18n="explore.builderMeasures"></span>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <span class="chip active"><span data-i18n="explore.builderMeasure1"></span><span class="chip-remove">×</span></span>
+                        <span class="chip active"><span data-i18n="explore.builderMeasure2"></span><span class="chip-remove">×</span></span>
+                        <button class="chip" type="button"><span data-icon="plus"></span></button>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <span class="label" data-i18n="explore.builderFilters"></span>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <span class="chip active"><span data-i18n="explore.builderFilter1"></span><span class="chip-remove">×</span></span>
+                        <span class="chip active"><span data-i18n="explore.builderFilter2"></span><span class="chip-remove">×</span></span>
+                        <button class="chip" type="button"><span data-icon="plus"></span></button>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <span class="label" data-i18n="explore.builderGroup"></span>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <span class="chip active"><span data-i18n="explore.builderGroup1"></span><span class="chip-remove">×</span></span>
+                        <span class="chip active"><span data-i18n="explore.builderGroup2"></span><span class="chip-remove">×</span></span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <span class="label" data-i18n="explore.builderBucket"></span>
+                      <input class="input" value="5m" aria-label="Bucket">
+                    </div>
+                    <div class="field">
+                      <span class="label" data-i18n="explore.builderLimit"></span>
+                      <input class="input" value="10" aria-label="Limit">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div data-tab-panel="explore:sql" hidden>
+                <div class="editor" aria-label="SQL query">
+                  <div class="code-line"><span class="line-no">1</span><span class="code-text"><span class="tok-keyword">SELECT</span> service, operation, <span class="tok-number">count</span>() <span class="tok-keyword">AS</span> requests,</span></div>
+                  <div class="code-line"><span class="line-no">2</span><span class="code-text">       <span class="tok-number">p95</span>(duration_ms) <span class="tok-keyword">AS</span> p95_ms</span></div>
+                  <div class="code-line"><span class="line-no">3</span><span class="code-text"><span class="tok-keyword">FROM</span> spans</span></div>
+                  <div class="code-line"><span class="line-no">4</span><span class="code-text"><span class="tok-keyword">WHERE</span> service <span class="tok-op">=</span> <span class="tok-string">'checkout'</span> <span class="tok-keyword">AND</span> status <span class="tok-op">=</span> <span class="tok-string">'error'</span></span></div>
+                  <div class="code-line"><span class="line-no">5</span><span class="code-text">  <span class="tok-keyword">AND</span> $__timeFilter(start_time)</span></div>
+                  <div class="code-line"><span class="line-no">6</span><span class="code-text"><span class="tok-keyword">GROUP BY</span> service, operation</span></div>
+                  <div class="code-line"><span class="line-no">7</span><span class="code-text"><span class="tok-keyword">ORDER BY</span> requests <span class="tok-keyword">DESC</span></span></div>
+                  <div class="code-line"><span class="line-no">8</span><span class="code-text"><span class="tok-keyword">LIMIT</span> <span class="tok-number">10</span>;</span></div>
+                </div>
+                <div class="editor-footer">
+                  <span data-i18n="explore.sqlHint"></span>
+                  <span class="mono">DuckDB SQL</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="card results-card" aria-label="Query results">
+              <div class="results-toolbar">
+                <div class="tabs" data-tab-group="results" role="tablist" aria-label="Result view">
+                  <button class="tab active" type="button" data-tab="chart" role="tab" aria-selected="true" data-i18n="explore.chart"></button>
+                  <button class="tab" type="button" data-tab="table" role="tab" aria-selected="false" data-i18n="explore.table"></button>
+                  <button class="tab" type="button" data-tab="sql" role="tab" aria-selected="false" data-i18n="explore.sqlTab"></button>
+                  <button class="tab" type="button" data-tab="problems" role="tab" aria-selected="false" data-i18n="explore.problems"></button>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div class="results-meta"><strong data-i18n="explore.rows"></strong><span data-i18n="explore.elapsed"></span></div>
+                  <button class="btn sm" type="button" data-toast-key="common.staticNote"><span data-icon="scan"></span><span data-i18n="explore.drill"></span></button>
+                  <button class="btn sm" type="button" data-toast-key="common.staticNote"><span data-icon="external"></span><span data-i18n="explore.export"></span></button>
+                </div>
+              </div>
+
+              <div data-tab-panel="results:chart">
+                <div class="result-chart">
+                  <div class="distribution-head">
+                    <div class="distribution-title" data-i18n="explore.chartTitle"></div>
+                    <div class="legend">
+                      <span class="legend-item"><span class="legend-dot"></span><span data-i18n="explore.legendCurrent"></span></span>
+                      <span class="legend-item"><span class="legend-dot c2"></span><span data-i18n="explore.legendPrev"></span></span>
+                    </div>
+                  </div>
+                  <div class="chart-wrap">
+                    <svg class="chart-svg" viewBox="0 0 720 250" preserveAspectRatio="none" role="img" aria-label="Requests by operation bar chart">
+                      <line class="chart-grid-line" x1="48" y1="30" x2="706" y2="30"/>
+                      <line class="chart-grid-line" x1="48" y1="76" x2="706" y2="76"/>
+                      <line class="chart-grid-line" x1="48" y1="122" x2="706" y2="122"/>
+                      <line class="chart-grid-line" x1="48" y1="168" x2="706" y2="168"/>
+                      <line class="chart-grid-line" x1="48" y1="214" x2="706" y2="214"/>
+                      <text class="chart-axis-label" x="10" y="34">600</text>
+                      <text class="chart-axis-label" x="10" y="80">450</text>
+                      <text class="chart-axis-label" x="10" y="126">300</text>
+                      <text class="chart-axis-label" x="10" y="172">150</text>
+                      <text class="chart-axis-label" x="26" y="218">0</text>
+                      <rect x="80" y="74" width="42" height="140" rx="4" fill="var(--chart-2)" opacity=".35"/>
+                      <rect x="86" y="66" width="42" height="148" rx="4" fill="var(--chart-1)"/>
+                      <rect x="190" y="110" width="42" height="104" rx="4" fill="var(--chart-2)" opacity=".35"/>
+                      <rect x="196" y="101" width="42" height="113" rx="4" fill="var(--chart-1)"/>
+                      <rect x="300" y="136" width="42" height="78" rx="4" fill="var(--chart-2)" opacity=".35"/>
+                      <rect x="306" y="128" width="42" height="86" rx="4" fill="var(--chart-1)"/>
+                      <rect x="410" y="158" width="42" height="56" rx="4" fill="var(--chart-2)" opacity=".35"/>
+                      <rect x="416" y="149" width="42" height="65" rx="4" fill="var(--chart-1)"/>
+                      <rect x="520" y="174" width="42" height="40" rx="4" fill="var(--chart-2)" opacity=".35"/>
+                      <rect x="526" y="165" width="42" height="49" rx="4" fill="var(--chart-1)"/>
+                      <rect x="630" y="192" width="42" height="22" rx="4" fill="var(--chart-2)" opacity=".35"/>
+                      <rect x="636" y="184" width="42" height="30" rx="4" fill="var(--chart-1)"/>
+                      <text class="chart-axis-label" x="88" y="236">GET /checkout</text>
+                      <text class="chart-axis-label" x="190" y="236">POST /cart</text>
+                      <text class="chart-axis-label" x="292" y="236">POST /charge</text>
+                      <text class="chart-axis-label" x="404" y="236">GET /search</text>
+                      <text class="chart-axis-label" x="514" y="236">GET /health</text>
+                      <text class="chart-axis-label" x="628" y="236">POST /refund</text>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div data-tab-panel="results:table" hidden>
+                <div class="result-table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr><th data-i18n="explore.tableOperation"></th><th data-i18n="explore.tableService"></th><th data-i18n="explore.tableCount"></th><th data-i18n="explore.tableP95"></th><th data-i18n="explore.tableErrors"></th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class="mono">GET /checkout</td><td>checkout</td><td class="mono">542</td><td class="mono">412 ms</td><td><span class="badge danger">31</span></td></tr>
+                      <tr><td class="mono">POST /cart</td><td>cart</td><td class="mono">361</td><td class="mono">188 ms</td><td><span class="badge warning">12</span></td></tr>
+                      <tr><td class="mono">POST /payments/charge</td><td>payments</td><td class="mono">231</td><td class="mono">624 ms</td><td><span class="badge danger">24</span></td></tr>
+                      <tr><td class="mono">GET /search</td><td>search</td><td class="mono">150</td><td class="mono">96 ms</td><td><span class="badge success">2</span></td></tr>
+                      <tr><td class="mono">GET /health</td><td>gateway</td><td class="mono">74</td><td class="mono">11 ms</td><td><span class="badge success">0</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div data-tab-panel="results:sql" hidden style="padding:13px">
+                <pre class="detail-code">SELECT service, operation, count() AS requests, p95(duration_ms) AS p95_ms
+FROM spans
+WHERE service = 'checkout' AND status = 'error'
+  AND start_time >= now() - INTERVAL 1 HOUR
+GROUP BY service, operation
+ORDER BY requests DESC
+LIMIT 10;</pre>
+              </div>
+
+              <div data-tab-panel="results:problems" hidden style="padding:13px">
+                <div class="notice success"><span data-icon="check"></span><span data-i18n="explore.statusOk"></span></div>
+              </div>
+            </section>
+          </div>
+
+          <div class="explore-side">
+          <aside class="card schema-panel" aria-label="Telemetry schema">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="explore.schema"></h2>
+                <p class="card-subtitle">spans · logs · metrics</p>
+              </div>
+              <span class="badge outline">1h</span>
+            </div>
+            <div class="card-body" style="padding:10px">
+              <input class="input" type="search" placeholder="Search fields…" data-i18n-placeholder="explore.searchFields" style="margin-bottom:7px">
+              <div class="schema-list">
+                <div class="schema-group" data-i18n="explore.schemaSpans"></div>
+                <div class="schema-field"><span class="field-name">service</span><span class="field-type">string</span></div>
+                <div class="schema-field"><span class="field-name">operation</span><span class="field-type">string</span></div>
+                <div class="schema-field"><span class="field-name">duration_ms</span><span class="field-type">number</span></div>
+                <div class="schema-field"><span class="field-name">status</span><span class="field-type">string</span></div>
+                <div class="schema-field"><span class="field-name">start_time</span><span class="field-type">time</span></div>
+                <div class="schema-field"><span class="field-name">trace_id</span><span class="field-type">string</span></div>
+                <div class="schema-field"><span class="field-name">attributes</span><span class="field-type">map</span></div>
+                <div class="schema-group" data-i18n="explore.schemaLogs"></div>
+                <div class="schema-field"><span class="field-name">severity</span><span class="field-type">string</span></div>
+                <div class="schema-field"><span class="field-name">body</span><span class="field-type">string</span></div>
+                <div class="schema-field"><span class="field-name">span_id</span><span class="field-type">string</span></div>
+                <div class="schema-group" data-i18n="explore.schemaMetrics"></div>
+                <div class="schema-field"><span class="field-name">name</span><span class="field-type">string</span></div>
+                <div class="schema-field"><span class="field-name">value</span><span class="field-type">number</span></div>
+                <div class="schema-field"><span class="field-name">unit</span><span class="field-type">string</span></div>
+              </div>
+            </div>
+            <div class="card-body" style="padding:10px 12px;border-top:1px solid var(--border)">
+              <div class="notice" style="padding:7px 8px"><span data-icon="info"></span><span class="help" data-i18n="explore.completion"></span></div>
+            </div>
+          </aside>
+
+          <section class="card" aria-labelledby="outliers-title">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="outliers-title" data-i18n="explore.outliers"></h2>
+                <p class="card-subtitle" data-i18n="explore.outliersHint"></p>
+              </div>
+              <span class="badge warning">3</span>
+            </div>
+            <div class="card-body" style="padding:6px 12px 12px">
+              <div class="bar-list">
+                <div class="bar-row">
+                  <span class="mono truncate" title="operation = POST /payments/charge">POST /payments/charge</span>
+                  <div class="bar-track has-baseline"><div class="bar-fill" style="width:74%"></div><span class="bar-baseline" style="left:18%" title="baseline 18%"></span></div>
+                  <span class="bar-value">74%</span>
+                </div>
+                <div class="bar-row">
+                  <span class="mono truncate">status = 504</span>
+                  <div class="bar-track has-baseline"><div class="bar-fill c2" style="width:61%"></div><span class="bar-baseline" style="left:3%" title="baseline 3%"></span></div>
+                  <span class="bar-value">61%</span>
+                </div>
+                <div class="bar-row">
+                  <span class="mono truncate">region = us-east-1</span>
+                  <div class="bar-track has-baseline"><div class="bar-fill c3" style="width:52%"></div><span class="bar-baseline" style="left:31%" title="baseline 31%"></span></div>
+                  <span class="bar-value">52%</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="recent-queries-title">
+            <div class="card-header">
+              <h2 class="card-title" id="recent-queries-title" data-i18n="explore.recentQueries"></h2>
+              <button class="btn sm" type="button" data-toast-key="common.staticNote" data-i18n="common.history"></button>
+            </div>
+            <div class="card-body" style="padding:7px 10px">
+              <div class="recent-query"><span class="mono">service = "checkout" and status = "error"</span><span class="muted">12:31</span></div>
+              <div class="recent-query"><span class="mono">p95(duration_ms) by operation</span><span class="muted">12:18</span></div>
+              <div class="recent-query"><span class="mono">severity &gt;= warn | count()</span><span class="muted">11:54</span></div>
+            </div>
+          </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

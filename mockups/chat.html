@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-accent="teal" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat · Pitot Console</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="chat" data-breadcrumb="Checkout error spike">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">跳转到主要内容</a>
+  <div class="app">
+    <aside class="rail" id="rail" aria-label="Primary navigation"></aside>
+    <div class="rail-backdrop" id="rail-backdrop"></div>
+    <div class="workspace">
+      <header class="topbar" id="topbar"></header>
+      <main class="main" id="main">
+        <div class="page-header">
+          <div class="page-heading">
+            <div class="eyebrow"><span data-i18n="page.chat"></span><span>/</span><span data-i18n="chat.threadListTitle"></span></div>
+            <div class="page-title-row">
+              <h1 class="page-title">Checkout error spike</h1>
+              <span class="badge accent"><span class="badge-dot"></span><span data-i18n="chat.statusReady"></span></span>
+              <span class="badge outline">shop / checkout</span>
+            </div>
+            <p class="page-description">Pitot Agent · <span data-i18n="chat.timeWindowValue"></span></p>
+          </div>
+          <div class="page-actions">
+            <button class="btn" type="button" data-toast-key="common.staticNote"><span data-icon="history"></span><span data-i18n="chat.history"></span></button>
+            <button class="btn primary" type="button" data-toast-key="common.staticNote"><span data-icon="plus"></span><span data-i18n="chat.newChat"></span></button>
+          </div>
+        </div>
+
+        <div class="chat-layout">
+          <section class="card chat-card" aria-label="Chat thread">
+            <div class="chat-card-header">
+              <div class="chat-thread-title">
+                <span data-icon="message"></span>
+                <span>Checkout error spike</span>
+                <span class="badge outline">th_01J9F2K8X4Z6</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:4px">
+                <span class="badge success"><span class="badge-dot"></span><span data-i18n="chat.agentStatus"></span></span>
+                <button class="icon-btn" type="button" data-toast-key="common.staticNote" aria-label="More" data-i18n-aria-label="common.more"><span data-icon="more"></span></button>
+              </div>
+            </div>
+
+            <div class="messages">
+              <div class="message">
+                <div class="msg-avatar">U</div>
+                <div class="msg-body">
+                  <div class="msg-role" data-i18n="chat.you"></div>
+                  <div class="msg-text"><p data-i18n="chat.userQuestion"></p></div>
+                </div>
+              </div>
+
+              <div class="message">
+                <div class="msg-avatar assistant"><span data-icon="pulse"></span></div>
+                <div class="msg-body">
+                  <div class="msg-role" data-i18n="chat.assistant"></div>
+                  <div class="msg-text">
+                    <p data-i18n="chat.assistantSummary1"></p>
+                    <p data-i18n="chat.assistantSummary2"></p>
+                  </div>
+                  <div class="source-row" aria-label="Evidence sources">
+                    <span class="source-label" data-i18n="chat.sources"></span>
+                    <a class="source-chip" href="trace.html"><span data-icon="route"></span><span data-i18n="chat.sourceTrace"></span></a>
+                    <a class="source-chip" href="logs.html"><span data-icon="list"></span><span data-i18n="chat.sourceLogs"></span></a>
+                    <a class="source-chip" href="dashboard.html"><span data-icon="grid"></span><span data-i18n="chat.sourceDashboard"></span></a>
+                    <span class="source-chip"><span data-icon="sparkles"></span><span data-i18n="chat.sourceInsight"></span></span>
+                  </div>
+
+                  <div class="timeline-card">
+                    <button class="timeline-head" type="button" data-accordion-trigger aria-expanded="true">
+                      <span class="timeline-head-left"><span data-icon="check"></span><span data-i18n="chat.steps"></span><span class="badge success" data-i18n="chat.stepsDone"></span></span>
+                      <span class="muted" data-icon="chevronDown"></span>
+                    </button>
+                    <div class="timeline-body">
+                      <div class="timeline-step"><span class="icon" data-icon="check"></span><div><div data-i18n="chat.tool1"></div><small data-i18n="chat.tool1Meta"></small></div></div>
+                      <div class="timeline-step warn"><span class="icon" data-icon="check"></span><div><div data-i18n="chat.tool2"></div><small data-i18n="chat.tool2Meta"></small><small data-i18n="chat.failedTool"></small></div></div>
+                      <div class="timeline-step"><span class="icon" data-icon="check"></span><div><div data-i18n="chat.tool3"></div><small data-i18n="chat.tool3Meta"></small></div></div>
+                      <div class="timeline-step"><span class="icon" data-icon="check"></span><div><div data-i18n="chat.tool4"></div><small data-i18n="chat.tool4Meta"></small></div></div>
+                    </div>
+                  </div>
+
+                  <div class="mcp-app">
+                    <div class="mcp-app-head">
+                      <div class="mcp-app-title"><span data-icon="route"></span><span data-i18n="chat.mcpTitle"></span><span class="badge info" data-i18n="chat.mcpSub"></span></div>
+                      <button class="icon-btn" type="button" data-toast-key="common.staticNote" aria-label="Inspect" data-i18n-aria-label="dashboard.inspect"><span data-icon="maximize"></span></button>
+                    </div>
+                    <div class="mcp-app-body">
+                      <div class="service-map-wrap">
+                        <svg class="service-map-svg" viewBox="0 0 420 150" role="img" aria-label="Service dependency preview">
+                          <path class="map-edge" d="M118 74 C140 74 142 40 166 40"/>
+                          <path class="map-edge" d="M118 80 C140 80 142 112 166 112"/>
+                          <path class="map-edge alert" d="M282 40 C306 40 306 76 330 76"/>
+                          <g class="map-node ok">
+                            <rect x="16" y="54" width="102" height="44" rx="9"/>
+                            <circle cx="29" cy="68" r="3.5"/>
+                            <text x="38" y="72">gateway</text>
+                            <text class="map-meta" x="29" y="87">1.2k req/s</text>
+                          </g>
+                          <g class="map-node warn">
+                            <rect x="166" y="18" width="116" height="44" rx="9"/>
+                            <circle cx="179" cy="32" r="3.5"/>
+                            <text x="188" y="36">checkout</text>
+                            <text class="map-meta" x="179" y="51">2.4% err</text>
+                          </g>
+                          <g class="map-node ok">
+                            <rect x="166" y="90" width="96" height="44" rx="9"/>
+                            <circle cx="179" cy="104" r="3.5"/>
+                            <text x="188" y="108">cart</text>
+                            <text class="map-meta" x="179" y="123">842 req/s</text>
+                          </g>
+                          <g class="map-node bad">
+                            <rect x="330" y="54" width="78" height="44" rx="9"/>
+                            <circle cx="343" cy="68" r="3.5"/>
+                            <text x="352" y="72">payments</text>
+                            <text class="map-meta" x="343" y="87">504</text>
+                          </g>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="receipt">
+                    <div class="receipt-head">
+                      <div>
+                        <div class="receipt-title"><span data-icon="check"></span><span data-i18n="chat.receipt"></span><span class="badge accent" data-i18n="chat.receiptVersion"></span></div>
+                        <div class="receipt-sub"><strong>Checkout errors</strong> · <span data-i18n="chat.receiptChanges"></span></div>
+                      </div>
+                      <span class="badge success"><span data-i18n="chat.receiptCheck"></span></span>
+                    </div>
+                    <div class="receipt-actions">
+                      <a class="btn sm primary" href="dashboard.html"><span data-icon="grid"></span><span data-i18n="chat.openDashboard"></span></a>
+                      <button class="btn sm" type="button" data-toast-key="common.staticNote"><span data-icon="scan"></span><span data-i18n="chat.viewDiff"></span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="composer">
+              <div class="suggestion-row">
+                <button class="suggestion-chip" type="button" data-prompt-key="chat.suggestion1"><span data-i18n="chat.suggestion1"></span></button>
+                <button class="suggestion-chip" type="button" data-prompt-key="chat.suggestion2"><span data-i18n="chat.suggestion2"></span></button>
+                <button class="suggestion-chip" type="button" data-prompt-key="chat.suggestion3"><span data-i18n="chat.suggestion3"></span></button>
+              </div>
+              <div class="composer-box">
+                <textarea id="chat-input" rows="2" placeholder="Ask about your telemetry…" data-i18n-placeholder="chat.placeholder" aria-label="Message Pitot Agent"></textarea>
+                <div class="composer-actions">
+                  <span class="composer-hint" data-i18n="chat.composerHint"></span>
+                  <div style="display:flex;gap:6px">
+                    <button class="icon-btn bordered" type="button" data-toast-key="common.staticNote" aria-label="Stop" data-i18n-aria-label="chat.stop"><span data-icon="x"></span></button>
+                    <button class="btn primary" type="button" data-action="send-chat"><span data-icon="arrowLeft" style="transform:rotate(180deg)"></span><span data-i18n="chat.send"></span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="card session-card" aria-label="Session context">
+            <div class="session-section">
+              <h2 class="session-title" data-i18n="chat.session"></h2>
+              <div class="session-row"><span data-i18n="chat.threadId"></span><span class="mono">th_01J9F…X4Z6</span></div>
+              <div class="session-row"><span data-i18n="chat.agentStatus"></span><span data-i18n="chat.agent"></span></div>
+              <div class="session-row"><span data-i18n="chat.timeWindow"></span><span data-i18n="chat.timeWindowValue"></span></div>
+              <div class="session-row"><span data-i18n="chat.service"></span><span class="mono" data-i18n="chat.serviceValue"></span></div>
+            </div>
+            <div class="session-section">
+              <h2 class="session-title" data-i18n="chat.contextTitle"></h2>
+              <div class="session-row"><span data-i18n="chat.permissions"></span><span data-i18n="chat.permissionsValue"></span></div>
+              <div class="session-row"><span data-i18n="chat.linkedDashboard"></span><a href="dashboard.html" style="color:var(--accent)" data-i18n="chat.linkedValue"></a></div>
+              <div class="session-row"><span data-i18n="chat.mcp"></span><span data-i18n="chat.mcpStatus"></span></div>
+            </div>
+            <div class="session-section">
+              <h2 class="session-title" data-i18n="chat.mcp"></h2>
+              <div class="notice" style="padding:8px 9px"><span data-icon="shield"></span><span class="help" data-i18n="chat.mcpPreviewNote"></span></div>
+              <div class="session-row" style="margin-top:8px"><span data-i18n="chat.mcpValue"></span><span class="badge info" data-i18n="chat.sandboxed"></span></div>
+            </div>
+            <div class="session-section">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                <span class="badge success"><span class="badge-dot"></span><span data-i18n="chat.statusReady"></span></span>
+                <span class="badge outline" data-i18n="chat.statusAgentValue"></span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

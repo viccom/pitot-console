@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-accent="teal" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Pitot Console</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="dashboard" data-breadcrumb="Checkout Overview">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">跳转到主要内容</a>
+  <div class="app">
+    <aside class="rail" id="rail" aria-label="Primary navigation"></aside>
+    <div class="rail-backdrop" id="rail-backdrop"></div>
+    <div class="workspace">
+      <header class="topbar" id="topbar"></header>
+      <main class="main" id="main">
+        <div class="page-header">
+          <div class="page-heading">
+            <div class="eyebrow"><span data-i18n="page.dashboards"></span><span>/</span><span>Checkout Overview</span></div>
+            <div class="page-title-row">
+              <h1 class="page-title">Checkout Overview</h1>
+              <span class="badge accent"><span class="badge-dot"></span><span data-i18n="dashboard.default"></span></span>
+              <span class="badge outline" data-i18n="dashboard.version"></span>
+            </div>
+            <p class="page-description" data-i18n="dashboard.description"></p>
+          </div>
+          <div class="page-actions">
+            <button class="btn" type="button" data-action="toggle-edit"><span data-icon="edit"></span><span data-edit-label data-i18n="dashboard.edit"></span></button>
+            <button class="btn" type="button" data-toast-key="common.staticNote"><span data-icon="history"></span><span data-i18n="dashboard.history"></span></button>
+            <button class="btn" type="button" data-toast-key="common.staticNote"><span data-icon="copy"></span><span data-i18n="dashboard.duplicate"></span></button>
+            <button class="btn" type="button" data-action="copy-link"><span data-icon="copy"></span><span data-i18n="dashboard.copyLink"></span></button>
+            <button class="btn" type="button" data-toast-key="common.staticNote"><span data-icon="refresh"></span><span data-i18n="dashboard.refresh"></span></button>
+            <button class="icon-btn bordered" type="button" data-toast-key="common.staticNote" aria-label="More" data-i18n-aria-label="dashboard.more"><span data-icon="more"></span></button>
+          </div>
+        </div>
+
+        <div class="edit-banner">
+          <span data-icon="edit"></span>
+          <span data-i18n="dashboard.editBanner"></span>
+          <button class="btn sm" type="button" style="margin-left:auto" data-action="cancel-edit" data-i18n="dashboard.cancelEdit"></button>
+        </div>
+
+        <div class="context-bar" aria-label="Dashboard filters">
+          <span class="chip"><span data-icon="refresh"></span><span data-i18n="dashboard.autoRefresh"></span></span>
+          <label class="toggle">
+            <input type="checkbox" checked>
+            <span class="toggle-track"></span>
+            <span data-i18n="dashboard.compare"></span>
+          </label>
+          <button class="btn subtle sm" type="button" data-toast-key="common.staticNote"><span data-icon="scan"></span><span data-i18n="dashboard.zoomOut"></span></button>
+          <span class="divider"></span>
+          <div class="context-carousel" aria-label="Dashboard variables">
+            <span class="chip active"><span data-i18n="dashboard.varNamespace"></span><span class="chip-remove">×</span></span>
+            <span class="chip active"><span data-i18n="dashboard.varService"></span><span class="chip-remove">×</span></span>
+            <span class="chip"><span data-i18n="dashboard.varEnv"></span><span class="chip-remove">×</span></span>
+          </div>
+          <span class="divider"></span>
+          <span class="chip"><span data-icon="warning"></span><span data-i18n="dashboard.deploys"></span></span>
+          <span class="chip"><span data-icon="sparkles"></span><span data-i18n="dashboard.anomalies"></span></span>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel col-8 tall" aria-labelledby="panel-request-rate">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <span class="drag-handle" aria-hidden="true"><span data-icon="dots"></span></span>
+                <div>
+                  <h2 class="panel-title" id="panel-request-rate" data-i18n="dashboard.requestRate"></h2>
+                  <p class="panel-subtitle" data-i18n="dashboard.requestRateSub"></p>
+                </div>
+              </div>
+              <div class="panel-actions">
+                <button class="icon-btn" type="button" data-drawer-open="inspect-drawer" data-panel-title="Request rate" aria-label="Inspect" data-i18n-aria-label="dashboard.inspect"><span data-icon="scan"></span></button>
+                <button class="icon-btn" type="button" data-toast-key="common.staticNote" aria-label="Fullscreen" data-i18n-aria-label="dashboard.fullscreen"><span data-icon="maximize"></span></button>
+                <button class="icon-btn" type="button" data-toast-key="common.staticNote" aria-label="More" data-i18n-aria-label="dashboard.more"><span data-icon="more"></span></button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="chart-wrap">
+                <svg class="chart-svg" viewBox="0 0 640 190" preserveAspectRatio="none" role="img" aria-label="Request rate over the last hour">
+                  <defs>
+                    <linearGradient id="reqArea" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--chart-1)" stop-opacity="0.20"/>
+                      <stop offset="100%" stop-color="var(--chart-1)" stop-opacity="0.01"/>
+                    </linearGradient>
+                  </defs>
+                  <line class="chart-grid-line" x1="40" y1="28" x2="630" y2="28"/>
+                  <line class="chart-grid-line" x1="40" y1="64" x2="630" y2="64"/>
+                  <line class="chart-grid-line" x1="40" y1="100" x2="630" y2="100"/>
+                  <line class="chart-grid-line" x1="40" y1="136" x2="630" y2="136"/>
+                  <line class="chart-grid-line" x1="40" y1="168" x2="630" y2="168"/>
+                  <text class="chart-axis-label" x="4" y="32">2k</text>
+                  <text class="chart-axis-label" x="4" y="68">1.5k</text>
+                  <text class="chart-axis-label" x="4" y="104">1k</text>
+                  <text class="chart-axis-label" x="4" y="140">500</text>
+                  <text class="chart-axis-label" x="40" y="184">13:45</text>
+                  <text class="chart-axis-label" x="190" y="184">14:00</text>
+                  <text class="chart-axis-label" x="345" y="184">14:15</text>
+                  <text class="chart-axis-label" x="500" y="184">14:30</text>
+                  <text class="chart-axis-label" x="594" y="184">14:31</text>
+                  <path d="M40 132 C82 122 110 106 148 114 C186 122 204 140 240 122 C280 102 302 74 340 86 C378 98 394 60 432 72 C470 84 494 52 532 66 C568 79 596 58 630 62 L630 168 L40 168 Z" fill="url(#reqArea)"/>
+                  <path class="series-prev" d="M40 142 C84 134 112 122 150 128 C190 134 212 148 246 134 C286 118 308 94 344 102 C382 110 396 82 434 92 C474 102 500 76 536 88 C570 99 600 82 630 86"/>
+                  <path class="series-1" d="M40 132 C82 122 110 106 148 114 C186 122 204 140 240 122 C280 102 302 74 340 86 C378 98 394 60 432 72 C470 84 494 52 532 66 C568 79 596 58 630 62"/>
+                  <circle cx="630" cy="62" r="3.5" fill="var(--chart-1)" stroke="var(--surface)" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="legend">
+                <span class="legend-item"><span class="legend-dot"></span><span data-i18n="dashboard.compareLegend"></span></span>
+                <span class="legend-item"><span class="legend-dot prev"></span><span data-i18n="dashboard.previousLegend"></span></span>
+                <span class="legend-item" style="margin-left:auto"><strong class="mono">1,284 req/s</strong></span>
+              </div>
+            </div>
+            <div class="panel-footer">
+              <span data-i18n="dashboard.footerLive"></span>
+              <span class="mono">1,284</span>
+            </div>
+          </section>
+
+          <section class="panel col-4 tall" aria-labelledby="panel-error-rate">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <span class="drag-handle" aria-hidden="true"><span data-icon="dots"></span></span>
+                <div>
+                  <h2 class="panel-title" id="panel-error-rate" data-i18n="dashboard.errorRate"></h2>
+                  <p class="panel-subtitle" data-i18n="dashboard.errorRateSub"></p>
+                </div>
+              </div>
+              <div class="panel-actions">
+                <button class="icon-btn" type="button" data-drawer-open="inspect-drawer" data-panel-title="Error rate" aria-label="Inspect" data-i18n-aria-label="dashboard.inspect"><span data-icon="scan"></span></button>
+                <button class="icon-btn" type="button" data-toast-key="common.staticNote" aria-label="More" data-i18n-aria-label="dashboard.more"><span data-icon="more"></span></button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="metric-row">
+                <div class="metric-value">2.4<span class="metric-unit">%</span></div>
+                <span class="metric-delta bad">▲ 1.8 pp</span>
+              </div>
+              <div class="metric-row" style="margin-top:8px">
+                <span class="badge warning"><span class="badge-dot"></span>threshold 1.0%</span>
+                <svg class="sparkline" viewBox="0 0 120 38" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M2 32 L14 30 L26 31 L38 27 L50 29 L62 24 L74 25 L86 18 L98 20 L110 9 L118 6"/>
+                </svg>
+              </div>
+              <p class="metric-caption">p95 SLO 1.0% · 12 error spans/min</p>
+            </div>
+            <div class="panel-footer">
+              <span data-i18n="dashboard.footerLive"></span>
+              <span class="badge danger"><span class="badge-dot"></span>+0.8%</span>
+            </div>
+          </section>
+
+          <section class="panel col-6 tall" aria-labelledby="panel-p95">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <span class="drag-handle" aria-hidden="true"><span data-icon="dots"></span></span>
+                <div>
+                  <h2 class="panel-title" id="panel-p95" data-i18n="dashboard.p95"></h2>
+                  <p class="panel-subtitle" data-i18n="dashboard.p95Sub"></p>
+                </div>
+              </div>
+              <div class="panel-actions">
+                <button class="icon-btn" type="button" data-drawer-open="inspect-drawer" data-panel-title="P95 latency" aria-label="Inspect" data-i18n-aria-label="dashboard.inspect"><span data-icon="scan"></span></button>
+                <button class="icon-btn" type="button" data-toast-key="common.staticNote" aria-label="More" data-i18n-aria-label="dashboard.more"><span data-icon="more"></span></button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="metric-row" style="margin-bottom:4px">
+                <div class="metric-value">412<span class="metric-unit">ms</span></div>
+                <span class="metric-delta bad">▲ 18%</span>
+              </div>
+              <div class="chart-wrap sm">
+                <svg class="chart-svg" viewBox="0 0 560 140" preserveAspectRatio="none" role="img" aria-label="P95 latency over the last hour">
+                  <line class="chart-grid-line" x1="34" y1="22" x2="552" y2="22"/>
+                  <line class="chart-grid-line" x1="34" y1="54" x2="552" y2="54"/>
+                  <line class="chart-grid-line" x1="34" y1="86" x2="552" y2="86"/>
+                  <line class="chart-grid-line" x1="34" y1="118" x2="552" y2="118"/>
+                  <text class="chart-axis-label" x="4" y="26">600</text>
+                  <text class="chart-axis-label" x="4" y="58">500</text>
+                  <text class="chart-axis-label" x="4" y="90">400</text>
+                  <text class="chart-axis-label" x="4" y="122">300</text>
+                  <line class="threshold-line" x1="34" y1="54" x2="552" y2="54"/>
+                  <text class="chart-axis-label" x="500" y="49">SLO 500ms</text>
+                  <path class="series-3" d="M34 98 C78 96 96 88 132 94 C168 100 184 108 220 100 C256 92 278 74 310 80 C342 86 366 70 404 66 C442 62 470 52 508 58 C530 61 542 56 552 54"/>
+                  <circle cx="404" cy="66" r="3" fill="var(--chart-3)" stroke="var(--surface)" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="legend">
+                <span class="legend-item"><span class="legend-dot c3"></span>p95</span>
+                <span class="legend-item"><span class="legend-dot prev"></span><span data-i18n="dashboard.previousLegend"></span></span>
+              </div>
+            </div>
+            <div class="panel-footer">
+              <span data-i18n="dashboard.footerUpdated"></span>
+              <span class="mono">threshold 500ms</span>
+            </div>
+          </section>
+
+          <section class="panel col-6 tall" aria-labelledby="panel-service-map">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <span class="drag-handle" aria-hidden="true"><span data-icon="dots"></span></span>
+                <div>
+                  <h2 class="panel-title" id="panel-service-map" data-i18n="dashboard.serviceMap"></h2>
+                  <p class="panel-subtitle" data-i18n="dashboard.serviceMapSub"></p>
+                </div>
+              </div>
+              <div class="panel-actions">
+                <button class="icon-btn" type="button" data-drawer-open="inspect-drawer" data-panel-title="Service map" aria-label="Inspect" data-i18n-aria-label="dashboard.inspect"><span data-icon="scan"></span></button>
+                <button class="icon-btn" type="button" data-toast-key="common.staticNote" aria-label="More" data-i18n-aria-label="dashboard.more"><span data-icon="more"></span></button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="service-map-wrap">
+                <svg class="service-map-svg" viewBox="0 0 460 200" role="img" aria-label="Service dependency map">
+                  <path class="map-edge" d="M116 96 C138 96 142 46 164 46"/>
+                  <path class="map-edge" d="M116 96 C138 96 142 142 164 142"/>
+                  <path class="map-edge alert" d="M276 46 C300 46 300 92 324 92"/>
+                  <path class="map-edge" d="M260 142 C292 142 292 112 324 112"/>
+                  <g class="map-node ok">
+                    <rect x="14" y="74" width="102" height="44" rx="9"/>
+                    <circle cx="27" cy="88" r="3.5"/>
+                    <text x="36" y="92">gateway</text>
+                    <text class="map-meta" x="27" y="107">1.2k req/s</text>
+                  </g>
+                  <g class="map-node warn">
+                    <rect x="164" y="24" width="112" height="44" rx="9"/>
+                    <circle cx="177" cy="38" r="3.5"/>
+                    <text x="186" y="42">checkout</text>
+                    <text class="map-meta" x="177" y="57">2.4% err</text>
+                  </g>
+                  <g class="map-node ok">
+                    <rect x="164" y="120" width="96" height="44" rx="9"/>
+                    <circle cx="177" cy="134" r="3.5"/>
+                    <text x="186" y="138">cart</text>
+                    <text class="map-meta" x="177" y="153">842 req/s</text>
+                  </g>
+                  <g class="map-node bad">
+                    <rect x="324" y="70" width="118" height="44" rx="9"/>
+                    <circle cx="337" cy="84" r="3.5"/>
+                    <text x="346" y="88">payments</text>
+                    <text class="map-meta" x="337" y="103">504 · 9.3% err</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="legend">
+                <span class="legend-item"><span class="legend-dot" style="background:var(--success)"></span><span data-i18n="dashboard.healthy"></span></span>
+                <span class="legend-item"><span class="legend-dot" style="background:var(--warning)"></span><span data-i18n="dashboard.degraded"></span></span>
+                <span class="legend-item"><span class="legend-dot" style="background:var(--danger)"></span><span data-i18n="dashboard.unhealthy"></span></span>
+              </div>
+            </div>
+            <div class="panel-footer">
+              <span>shop</span>
+              <span class="mono">4 services · 3 edges</span>
+            </div>
+          </section>
+
+          <section class="panel col-5 short" aria-labelledby="panel-top-ops">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <span class="drag-handle" aria-hidden="true"><span data-icon="dots"></span></span>
+                <div>
+                  <h2 class="panel-title" id="panel-top-ops" data-i18n="dashboard.topOperations"></h2>
+                  <p class="panel-subtitle" data-i18n="dashboard.topOperationsSub"></p>
+                </div>
+              </div>
+              <div class="panel-actions">
+                <button class="icon-btn" type="button" data-drawer-open="inspect-drawer" data-panel-title="Top operations" aria-label="Inspect" data-i18n-aria-label="dashboard.inspect"><span data-icon="scan"></span></button>
+                <button class="icon-btn" type="button" data-toast-key="common.staticNote" aria-label="More" data-i18n-aria-label="dashboard.more"><span data-icon="more"></span></button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="bar-list">
+                <div class="bar-row"><span class="mono truncate">GET /checkout</span><div class="bar-track"><div class="bar-fill" style="width:84%"></div></div><span class="bar-value">542</span></div>
+                <div class="bar-row"><span class="mono truncate">POST /cart</span><div class="bar-track"><div class="bar-fill c2" style="width:59%"></div></div><span class="bar-value">361</span></div>
+                <div class="bar-row"><span class="mono truncate">POST /payments/charge</span><div class="bar-track"><div class="bar-fill c3" style="width:39%"></div></div><span class="bar-value">231</span></div>
+                <div class="bar-row"><span class="mono truncate">GET /search</span><div class="bar-track"><div class="bar-fill c4" style="width:26%"></div></div><span class="bar-value">150</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel col-7 short" aria-labelledby="panel-recent-errors">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <span class="drag-handle" aria-hidden="true"><span data-icon="dots"></span></span>
+                <div>
+                  <h2 class="panel-title" id="panel-recent-errors" data-i18n="dashboard.recentErrors"></h2>
+                  <p class="panel-subtitle" data-i18n="dashboard.recentErrorsSub"></p>
+                </div>
+              </div>
+              <div class="panel-actions">
+                <button class="icon-btn" type="button" data-drawer-open="inspect-drawer" data-panel-title="Recent errors" aria-label="Inspect" data-i18n-aria-label="dashboard.inspect"><span data-icon="scan"></span></button>
+                <button class="icon-btn" type="button" data-toast-key="common.staticNote" aria-label="More" data-i18n-aria-label="dashboard.more"><span data-icon="more"></span></button>
+              </div>
+            </div>
+            <div class="panel-body" style="padding-top:0">
+              <div class="log-mini-list">
+                <div class="log-mini-row"><span class="time">14:30:58</span><span class="badge danger">ERROR</span><span class="truncate mono">payment timeout after 3000ms</span></div>
+                <div class="log-mini-row"><span class="time">14:30:42</span><span class="badge danger">ERROR</span><span class="truncate mono">upstream 504 from payments</span></div>
+                <div class="log-mini-row"><span class="time">14:29:17</span><span class="badge warning">WARN</span><span class="truncate mono">retry budget exhausted for charge</span></div>
+                <div class="log-mini-row"><span class="time">14:28:03</span><span class="badge warning">WARN</span><span class="truncate mono">cart cache miss ratio above 20%</span></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="inspect-drawer" aria-hidden="true" aria-label="Panel inspector">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title" data-drawer-title data-i18n="dashboard.panelInspector"></h2>
+        <p class="drawer-subtitle" data-i18n="dashboard.panelInspectorSub"></p>
+      </div>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Close" data-i18n-aria-label="common.close"><span data-icon="x"></span></button>
+    </div>
+    <div class="drawer-body">
+      <div class="tabs" data-tab-group="inspect" role="tablist">
+        <button class="tab active" type="button" data-tab="chart" role="tab" aria-selected="true" data-i18n="dashboard.chartTab"></button>
+        <button class="tab" type="button" data-tab="data" role="tab" aria-selected="false" data-i18n="dashboard.dataTab"></button>
+        <button class="tab" type="button" data-tab="spec" role="tab" aria-selected="false" data-i18n="dashboard.specTab"></button>
+      </div>
+      <div data-tab-panel="inspect:chart" style="padding-top:12px">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title" data-i18n="dashboard.inspectorChartHint"></h3><span class="badge success">ok</span></div>
+          <div class="card-body">
+            <div class="chart-wrap sm">
+              <svg class="chart-svg" viewBox="0 0 380 140" preserveAspectRatio="none" aria-hidden="true">
+                <line class="chart-grid-line" x1="20" y1="24" x2="370" y2="24"/>
+                <line class="chart-grid-line" x1="20" y1="58" x2="370" y2="58"/>
+                <line class="chart-grid-line" x1="20" y1="92" x2="370" y2="92"/>
+                <path class="series-1" d="M20 104 C60 96 80 82 112 88 C144 94 162 108 196 96 C230 84 248 60 280 68 C312 76 336 52 370 56"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="notice info" style="margin-top:12px"><span data-icon="info"></span><span data-i18n="dashboard.inspectorChartHint"></span></div>
+      </div>
+      <div data-tab-panel="inspect:data" hidden style="padding-top:12px">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title" data-i18n="dashboard.inspectorDataHint"></h3><span class="badge">1,284 rows</span></div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead><tr><th>time</th><th>service</th><th>requests</th><th>errors</th></tr></thead>
+              <tbody>
+                <tr><td class="mono nowrap">14:31:00</td><td>checkout</td><td class="mono">1,284</td><td class="mono">31</td></tr>
+                <tr><td class="mono nowrap">14:30:00</td><td>checkout</td><td class="mono">1,210</td><td class="mono">27</td></tr>
+                <tr><td class="mono nowrap">14:29:00</td><td>checkout</td><td class="mono">1,198</td><td class="mono">22</td></tr>
+                <tr><td class="mono nowrap">14:28:00</td><td>checkout</td><td class="mono">1,176</td><td class="mono">18</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div data-tab-panel="inspect:spec" hidden style="padding-top:12px">
+        <div class="notice" style="margin-bottom:10px"><span data-icon="info"></span><span data-i18n="dashboard.inspectorSpecHint"></span></div>
+        <pre class="detail-code">{
+  "id": "request_rate",
+  "title": "Request rate",
+  "viz": "timeseries",
+  "query": {
+    "from": "spans",
+    "measures": ["count()"],
+    "bucket": "auto",
+    "by": ["service"]
+  },
+  "options": { "style": "area", "legend": "auto" },
+  "grid": { "x": 0, "y": 0, "w": 8, "h": 6 }
+}</pre>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button class="btn" type="button" data-drawer-close data-i18n="common.close"></button>
+      <a class="btn" href="explore.html"><span data-icon="compass"></span><span data-i18n="dashboard.openInExplore"></span></a>
+      <button class="btn primary" type="button" data-toast-key="common.staticNote" data-i18n="dashboard.editPanel"></button>
+    </div>
+  </aside>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

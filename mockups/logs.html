@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-accent="teal" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logs · Pitot Console</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="logs">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">跳转到主要内容</a>
+  <div class="app">
+    <aside class="rail" id="rail" aria-label="Primary navigation"></aside>
+    <div class="rail-backdrop" id="rail-backdrop"></div>
+    <div class="workspace">
+      <header class="topbar" id="topbar"></header>
+      <main class="main" id="main">
+        <div class="page-header">
+          <div class="page-heading">
+            <div class="eyebrow"><span data-i18n="page.logs"></span><span>/</span><span class="mono">service:checkout</span></div>
+            <h1 class="page-title" data-i18n="logs.title"></h1>
+            <p class="page-description" data-i18n="logs.description"></p>
+          </div>
+          <div class="page-actions">
+            <button class="btn" type="button" data-action="save-log-search"><span data-icon="save"></span><span data-i18n="logs.save"></span></button>
+            <button class="btn" type="button" data-toast-key="common.staticNote"><span data-icon="external"></span><span data-i18n="logs.export"></span></button>
+          </div>
+        </div>
+
+        <div class="investigation-bar" aria-label="Investigation context">
+          <span class="investigation-label"><span data-icon="route"></span><span data-i18n="trail.investigation"></span></span>
+          <div class="investigation-trail">
+            <a class="trail-node" href="dashboard.html">Checkout Overview</a>
+            <span class="trail-arrow">›</span>
+            <span class="trail-node current" data-i18n="nav.logs"></span>
+          </div>
+          <div class="investigation-carried">
+            <span class="section-hint" data-i18n="trail.carried"></span>
+            <span class="chip active">$namespace=shop</span>
+            <span class="chip active">service:checkout</span>
+            <span class="chip active">severity&gt;=warn</span>
+            <span class="chip">1h</span>
+            <button class="btn sm" type="button" data-toast-key="common.staticNote" data-i18n="trail.pin"></button>
+            <button class="btn subtle sm" type="button" data-toast-key="common.staticNote" data-i18n="trail.clear"></button>
+          </div>
+        </div>
+
+        <div class="logs-searchbar" role="search">
+          <label class="logs-search-input">
+            <span class="prompt">›</span>
+            <input type="search" value="service:checkout severity>=warn" placeholder="Filter logs with PitotQL, e.g. service:checkout severity>=warn" data-i18n-placeholder="logs.placeholder" aria-label="Log search query" style="border:0;background:transparent;outline:0;flex:1;min-width:0;font:inherit;color:inherit">
+          </label>
+          <span class="chip active"><span data-i18n="logs.service"></span><span class="mono">:checkout</span><span class="chip-remove">×</span></span>
+          <span class="chip active"><span data-i18n="logs.severity"></span><span class="mono">≥ warn</span><span class="chip-remove">×</span></span>
+          <span class="chip active"><span data-i18n="logs.errorsOnly"></span><span class="chip-remove">×</span></span>
+          <button class="btn primary" type="button" data-toast-key="common.runStatic"><span data-icon="play"></span><span data-i18n="logs.run"></span></button>
+        </div>
+
+        <section class="card distribution-card" aria-labelledby="log-volume-title">
+          <div class="distribution-head">
+            <div class="distribution-title" id="log-volume-title" data-i18n="logs.volume"></div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <div class="legend">
+                <span class="legend-item"><span class="legend-dot" style="background:var(--chart-1)"></span><span data-i18n="logs.legendInfo"></span></span>
+                <span class="legend-item"><span class="legend-dot" style="background:var(--chart-2)"></span><span data-i18n="logs.legendWarn"></span></span>
+                <span class="legend-item"><span class="legend-dot" style="background:var(--chart-5)"></span><span data-i18n="logs.legendError"></span></span>
+                <span class="badge"><span data-i18n="logs.rows"></span></span>
+              </div>
+              <a class="btn sm" href="trace.html"><span data-icon="route"></span><span data-i18n="logs.viewTraces"></span></a>
+            </div>
+          </div>
+          <div class="distribution" id="log-distribution" aria-hidden="true"></div>
+          <div class="dist-axis"><span>13:31</span><span>13:46</span><span>14:01</span><span>14:16</span><span>14:31</span></div>
+        </section>
+
+        <div class="pattern-card" role="note">
+          <div class="pattern-main">
+            <span class="pattern-count">74×</span>
+            <div>
+              <div class="pattern-title" data-i18n="logs.pattern"></div>
+              <div class="pattern-desc" data-i18n="logs.patternText"></div>
+            </div>
+          </div>
+          <button class="btn sm" type="button" data-toast-key="common.staticNote"><span data-i18n="common.open"></span><span data-icon="chevronRight"></span></button>
+        </div>
+
+        <section class="card table-card" aria-label="Log results">
+          <div class="results-toolbar">
+            <div style="display:flex;align-items:center;gap:9px">
+              <strong class="card-title" data-i18n="logs.rows"></strong>
+              <span class="section-hint" data-i18n="logs.expandHint"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button class="btn sm" type="button" data-toast-key="common.staticNote"><span data-icon="filter"></span><span data-i18n="logs.newest"></span><span data-icon="chevronDown"></span></button>
+            </div>
+          </div>
+          <div class="result-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:96px" data-i18n="logs.time"></th>
+                  <th style="width:84px" data-i18n="logs.severityCol"></th>
+                  <th style="width:108px" data-i18n="logs.serviceCol"></th>
+                  <th data-i18n="logs.messageCol"></th>
+                  <th style="width:128px" data-i18n="logs.traceCol"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="clickable" data-log-toggle aria-expanded="true">
+                  <td class="mono nowrap">14:30:58.412</td>
+                  <td><span class="badge danger">ERROR</span></td>
+                  <td>checkout</td>
+                  <td><div class="log-message">payment timeout after 3000ms (route=/checkout)</div></td>
+                  <td><a class="mono" href="trace.html" style="color:var(--accent)">4bf92f35…4736</a></td>
+                </tr>
+                <tr class="log-detail-row">
+                  <td colspan="5">
+                    <div class="log-detail">
+                      <div>
+                        <h3 class="detail-block-title" data-i18n="logs.body"></h3>
+                        <pre class="detail-code">payment timeout after 3000ms
+upstream: https://payments.internal/charge
+retry_attempt: 3
+request_id: req_01J9F2K8X4</pre>
+                        <h3 class="detail-block-title" style="margin-top:12px" data-i18n="logs.attributes"></h3>
+                        <dl class="kv-list">
+                          <dt data-i18n="logs.traceId"></dt><dd>4bf92f3577b34da6a3ce929d0e0e4736</dd>
+                          <dt data-i18n="logs.spanId"></dt><dd>00f067aa0ba902b7</dd>
+                          <dt data-i18n="logs.httpRoute"></dt><dd>/checkout</dd>
+                          <dt data-i18n="logs.statusCode"></dt><dd>504</dd>
+                          <dt data-i18n="logs.scope"></dt><dd>checkout.payment</dd>
+                        </dl>
+                      </div>
+                      <div>
+                        <h3 class="detail-block-title" data-i18n="logs.resource"></h3>
+                        <dl class="kv-list">
+                          <dt>service.name</dt><dd>checkout</dd>
+                          <dt>host.name</dt><dd>checkout-7d9c4</dd>
+                          <dt>deployment.env</dt><dd>prod</dd>
+                          <dt data-i18n="logs.stream"></dt><dd>stderr</dd>
+                        </dl>
+                        <div style="margin-top:14px;display:flex;gap:7px;flex-wrap:wrap">
+                          <a class="btn sm primary" href="trace.html"><span data-icon="route"></span><span data-i18n="logs.openTrace"></span></a>
+                          <button class="btn sm" type="button" data-copy="4bf92f3577b34da6a3ce929d0e0e4736"><span data-icon="copy"></span><span data-i18n="common.copy"></span></button>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="clickable" data-log-toggle aria-expanded="false">
+                  <td class="mono nowrap">14:30:42.087</td>
+                  <td><span class="badge danger">ERROR</span></td>
+                  <td>checkout</td>
+                  <td><div class="log-message">upstream 504 from payments/charge</div></td>
+                  <td><a class="mono" href="trace.html" style="color:var(--accent)">4bf92f35…4736</a></td>
+                </tr>
+                <tr class="log-detail-row" hidden>
+                  <td colspan="5">
+                    <div class="log-detail">
+                      <div>
+                        <h3 class="detail-block-title" data-i18n="logs.body"></h3>
+                        <pre class="detail-code">upstream 504 from payments/charge
+span_id: 00f067aa0ba902b7
+duration_ms: 612</pre>
+                        <h3 class="detail-block-title" style="margin-top:12px" data-i18n="logs.attributes"></h3>
+                        <dl class="kv-list">
+                          <dt data-i18n="logs.traceId"></dt><dd>4bf92f3577b34da6a3ce929d0e0e4736</dd>
+                          <dt data-i18n="logs.statusCode"></dt><dd>504</dd>
+                        </dl>
+                      </div>
+                      <div>
+                        <h3 class="detail-block-title" data-i18n="logs.resource"></h3>
+                        <dl class="kv-list">
+                          <dt>service.name</dt><dd>checkout</dd>
+                          <dt>host.name</dt><dd>checkout-7d9c4</dd>
+                        </dl>
+                        <div style="margin-top:14px"><a class="btn sm primary" href="trace.html"><span data-icon="route"></span><span data-i18n="logs.openTrace"></span></a></div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="clickable" data-log-toggle aria-expanded="false">
+                  <td class="mono nowrap">14:29:17.650</td>
+                  <td><span class="badge warning">WARN</span></td>
+                  <td>cart</td>
+                  <td><div class="log-message">retry budget exhausted for charge</div></td>
+                  <td><span class="mono muted">—</span></td>
+                </tr>
+                <tr class="log-detail-row" hidden>
+                  <td colspan="5">
+                    <div class="log-detail">
+                      <div>
+                        <h3 class="detail-block-title" data-i18n="logs.body"></h3>
+                        <pre class="detail-code">retry budget exhausted for charge
+attempts: 3
+backoff_ms: 250, 500, 1000</pre>
+                        <h3 class="detail-block-title" style="margin-top:12px" data-i18n="logs.attributes"></h3>
+                        <dl class="kv-list"><dt data-i18n="logs.scope"></dt><dd>cart.retry</dd></dl>
+                      </div>
+                      <div>
+                        <h3 class="detail-block-title" data-i18n="logs.resource"></h3>
+                        <dl class="kv-list"><dt>service.name</dt><dd>cart</dd><dt>deployment.env</dt><dd>prod</dd></dl>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="clickable" data-log-toggle aria-expanded="false">
+                  <td class="mono nowrap">14:28:03.194</td>
+                  <td><span class="badge warning">WARN</span></td>
+                  <td>cart</td>
+                  <td><div class="log-message">cart cache miss ratio above 20%</div></td>
+                  <td><span class="mono muted">—</span></td>
+                </tr>
+                <tr class="log-detail-row" hidden>
+                  <td colspan="5">
+                    <div class="log-detail">
+                      <div>
+                        <h3 class="detail-block-title" data-i18n="logs.body"></h3>
+                        <pre class="detail-code">cart cache miss ratio above 20%
+observed: 0.27
+threshold: 0.20</pre>
+                        <h3 class="detail-block-title" style="margin-top:12px" data-i18n="logs.attributes"></h3>
+                        <dl class="kv-list"><dt data-i18n="logs.scope"></dt><dd>cart.cache</dd></dl>
+                      </div>
+                      <div>
+                        <h3 class="detail-block-title" data-i18n="logs.resource"></h3>
+                        <dl class="kv-list"><dt>service.name</dt><dd>cart</dd><dt>deployment.env</dt><dd>prod</dd></dl>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="clickable" data-log-toggle aria-expanded="false">
+                  <td class="mono nowrap">14:27:41.013</td>
+                  <td><span class="badge info">INFO</span></td>
+                  <td>gateway</td>
+                  <td><div class="log-message">GET /checkout 200 42ms</div></td>
+                  <td><a class="mono" href="trace.html" style="color:var(--accent)">9c1e8a4b…9f21</a></td>
+                </tr>
+                <tr class="log-detail-row" hidden>
+                  <td colspan="5">
+                    <div class="log-detail">
+                      <div>
+                        <h3 class="detail-block-title" data-i18n="logs.body"></h3>
+                        <pre class="detail-code">GET /checkout 200 42ms
+request_id: req_01J9F2G2P7</pre>
+                        <h3 class="detail-block-title" style="margin-top:12px" data-i18n="logs.attributes"></h3>
+                        <dl class="kv-list"><dt data-i18n="logs.httpRoute"></dt><dd>/checkout</dd><dt data-i18n="logs.statusCode"></dt><dd>200</dd></dl>
+                      </div>
+                      <div>
+                        <h3 class="detail-block-title" data-i18n="logs.resource"></h3>
+                        <dl class="kv-list"><dt>service.name</dt><dd>gateway</dd><dt>deployment.env</dt><dd>prod</dd></dl>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-top:1px solid var(--border);color:var(--text-3);font-size:11.5px">
+            <span data-i18n="logs.rows"></span>
+            <button class="btn sm" type="button" data-toast-key="common.staticNote" data-i18n="common.open"></button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

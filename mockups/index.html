@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-accent="teal" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pitot Console · UI/UX Review</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="gallery-page" data-page="index">
+  <a class="skip-link" href="#gallery-main" data-i18n="a11y.skip">跳转到主要内容</a>
+  <main class="gallery" id="gallery-main">
+    <div class="gallery-topline">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><span data-icon="pulse"></span></span>
+        <span class="brand-name">Pitot</span>
+        <span class="brand-tag" data-i18n="brand.console"></span>
+      </a>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="badge accent"><span class="badge-dot"></span><span data-i18n="index.staticBadge"></span></span>
+        <button class="topbar-btn" type="button" data-action="toggle-lang" data-lang-label aria-label="Switch language" data-i18n-aria-label="index.langToggle"></button>
+        <button class="topbar-btn icon-only" type="button" data-action="cycle-theme" aria-label="Cycle theme" data-i18n-aria-label="index.themeToggle"><span data-theme-icon></span></button>
+      </div>
+    </div>
+
+    <header class="gallery-hero">
+      <div>
+        <h1 data-i18n="index.title"></h1>
+        <p data-i18n="index.subtitle"></p>
+      </div>
+      <div class="badge outline" style="height:30px;padding:0 11px">/console/ · static review</div>
+    </header>
+
+    <div class="gallery-grid">
+      <a class="gallery-card" href="dashboard.html">
+        <div class="gallery-thumb"><img src="screenshots/dashboard.png" alt="Dashboard preview" loading="lazy"></div>
+        <div class="gallery-meta">
+          <h2 data-i18n="index.screenDashboard"></h2>
+          <p data-i18n="index.descDashboard"></p>
+          <span class="gallery-open"><span data-i18n="index.open"></span><span data-icon="chevronRight"></span></span>
+        </div>
+      </a>
+      <a class="gallery-card" href="explore.html">
+        <div class="gallery-thumb"><img src="screenshots/explore.png" alt="Explore preview" loading="lazy"></div>
+        <div class="gallery-meta">
+          <h2 data-i18n="index.screenExplore"></h2>
+          <p data-i18n="index.descExplore"></p>
+          <span class="gallery-open"><span data-i18n="index.open"></span><span data-icon="chevronRight"></span></span>
+        </div>
+      </a>
+      <a class="gallery-card" href="logs.html">
+        <div class="gallery-thumb"><img src="screenshots/logs.png" alt="Logs preview" loading="lazy"></div>
+        <div class="gallery-meta">
+          <h2 data-i18n="index.screenLogs"></h2>
+          <p data-i18n="index.descLogs"></p>
+          <span class="gallery-open"><span data-i18n="index.open"></span><span data-icon="chevronRight"></span></span>
+        </div>
+      </a>
+      <a class="gallery-card" href="trace.html">
+        <div class="gallery-thumb"><img src="screenshots/trace.png" alt="Trace detail preview" loading="lazy"></div>
+        <div class="gallery-meta">
+          <h2 data-i18n="index.screenTrace"></h2>
+          <p data-i18n="index.descTrace"></p>
+          <span class="gallery-open"><span data-i18n="index.open"></span><span data-icon="chevronRight"></span></span>
+        </div>
+      </a>
+      <a class="gallery-card" href="alerts.html">
+        <div class="gallery-thumb"><img src="screenshots/alerts.png" alt="Alerts editor preview" loading="lazy"></div>
+        <div class="gallery-meta">
+          <h2 data-i18n="index.screenAlerts"></h2>
+          <p data-i18n="index.descAlerts"></p>
+          <span class="gallery-open"><span data-i18n="index.open"></span><span data-icon="chevronRight"></span></span>
+        </div>
+      </a>
+      <a class="gallery-card" href="chat.html">
+        <div class="gallery-thumb"><img src="screenshots/chat.png" alt="Chat and agent preview" loading="lazy"></div>
+        <div class="gallery-meta">
+          <h2 data-i18n="index.screenChat"></h2>
+          <p data-i18n="index.descChat"></p>
+          <span class="gallery-open"><span data-i18n="index.open"></span><span data-icon="chevronRight"></span></span>
+        </div>
+      </a>
+    </div>
+
+    <section class="gallery-note">
+      <h2 data-i18n="index.noteTitle"></h2>
+      <p data-i18n="index.noteBody"></p>
+    </section>
+    <section class="gallery-note">
+      <h2 data-i18n="index.reviewTitle"></h2>
+      <p data-i18n="index.reviewBody"></p>
+    </section>
+    <section class="gallery-note">
+      <h2 data-i18n="index.researchTitle"></h2>
+      <p data-i18n="index.researchBody"></p>
+    </section>
+    <section class="gallery-note">
+      <h2 data-i18n="index.scopeTitle"></h2>
+      <p data-i18n="index.scopeBody"></p>
+    </section>
+
+    <footer style="margin-top:24px;color:var(--text-3);font-size:11.5px" data-i18n="index.footer"></footer>
+  </main>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

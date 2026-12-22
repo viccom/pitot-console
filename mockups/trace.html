@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-accent="teal" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trace detail · Pitot Console</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="trace" data-breadcrumb="4bf92f35…" data-trace-id="4bf92f3577b34da6a3ce929d0e0e4736">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">跳转到主要内容</a>
+  <div class="app">
+    <aside class="rail" id="rail" aria-label="Primary navigation"></aside>
+    <div class="rail-backdrop" id="rail-backdrop"></div>
+    <div class="workspace">
+      <header class="topbar" id="topbar"></header>
+      <main class="main" id="main">
+        <div class="page-header">
+          <div class="page-heading">
+            <div class="eyebrow"><span data-i18n="page.traces"></span><span>/</span><span class="mono">4bf92f35…4736</span></div>
+            <div class="page-title-row">
+              <h1 class="page-title mono">GET /checkout</h1>
+              <span class="badge danger"><span class="badge-dot"></span><span data-i18n="trace.error"></span></span>
+              <span class="badge outline">18 spans</span>
+            </div>
+            <p class="page-description">checkout → gateway → cart → payments</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn" type="button" data-action="back-traces"><span data-icon="arrowLeft"></span><span data-i18n="trace.back"></span></button>
+            <button class="btn" type="button" data-action="copy-trace-id"><span data-icon="copy"></span><span data-i18n="trace.copyId"></span></button>
+            <button class="btn primary" type="button" data-action="open-explore"><span data-icon="compass"></span><span data-i18n="trace.openExplore"></span></button>
+          </div>
+        </div>
+
+        <div class="investigation-bar" aria-label="Investigation context">
+          <span class="investigation-label"><span data-icon="route"></span><span data-i18n="trail.investigation"></span></span>
+          <div class="investigation-trail">
+            <a class="trail-node" href="dashboard.html">Checkout Overview</a>
+            <span class="trail-arrow">›</span>
+            <a class="trail-node" href="logs.html" data-i18n="nav.logs"></a>
+            <span class="trail-arrow">›</span>
+            <span class="trail-node current">Trace 4bf92f…</span>
+          </div>
+          <div class="investigation-carried">
+            <span class="section-hint" data-i18n="trail.carried"></span>
+            <span class="chip active">trace_id=4bf92f…</span>
+            <span class="chip active">service=payments</span>
+            <span class="chip">1h</span>
+            <button class="btn sm" type="button" data-toast-key="common.staticNote" data-i18n="trail.pin"></button>
+            <button class="btn subtle sm" type="button" data-toast-key="common.staticNote" data-i18n="trail.clear"></button>
+          </div>
+        </div>
+
+        <div class="context-bar" aria-label="Trace summary">
+          <span class="mono" style="font-size:11.5px">4bf92f3577b34da6a3ce929d0e0e4736</span>
+          <button class="icon-btn" type="button" data-action="copy-trace-id" aria-label="Copy trace ID" data-i18n-aria-label="trace.copyId"><span data-icon="copy"></span></button>
+          <span class="divider"></span>
+          <div class="trace-stat"><span data-i18n="trace.duration"></span><strong>1.24 s</strong></div>
+          <div class="trace-stat"><span data-i18n="trace.spans"></span><strong>18</strong></div>
+          <div class="trace-stat"><span data-i18n="trace.errors"></span><strong style="color:var(--danger)">2</strong></div>
+          <div class="trace-stat"><span data-i18n="trace.service"></span><strong>checkout</strong></div>
+          <span class="badge warning" style="margin-left:auto"><span data-i18n="trace.criticalBadge"></span></span>
+          <span class="badge danger"><span data-i18n="trace.errorBadge"></span></span>
+        </div>
+
+        <div class="trace-layout">
+          <section class="card trace-main-card" aria-label="Trace visualization">
+            <div style="padding:0 12px">
+              <div class="tabs" data-tab-group="trace" role="tablist" aria-label="Trace view">
+                <button class="tab active" type="button" data-tab="waterfall" role="tab" aria-selected="true" data-i18n="trace.waterfall"></button>
+                <button class="tab" type="button" data-tab="flame" role="tab" aria-selected="false" data-i18n="trace.flame"></button>
+                <button class="tab" type="button" data-tab="critical" role="tab" aria-selected="false" data-i18n="trace.critical"></button>
+              </div>
+            </div>
+
+            <div data-tab-panel="trace:waterfall">
+              <div class="trace-toolbar" role="search">
+                <label class="trace-find">
+                  <span data-icon="search"></span>
+                  <input id="trace-find" type="search" placeholder="Find span or attribute…" data-i18n-placeholder="trace.findPlaceholder" aria-label="Find span or attribute">
+                </label>
+                <span class="trace-filter-label" data-i18n="trace.keep"></span>
+                <button class="chip" type="button" data-trace-filter="error" aria-pressed="false"><span data-i18n="trace.filterError"></span></button>
+                <button class="chip" type="button" data-trace-filter="payments" aria-pressed="false"><span data-i18n="trace.filterPayments"></span></button>
+                <button class="chip" type="button" data-trace-filter="slow" aria-pressed="false"><span data-i18n="trace.filterSlow"></span></button>
+                <span class="trace-find-status" id="trace-find-status" aria-live="polite"></span>
+                <span class="toolbar-spacer"></span>
+                <button class="btn sm" type="button" data-toast-key="common.staticNote" data-i18n="trace.expandAll"></button>
+                <button class="btn sm" type="button" data-toast-key="common.staticNote" data-i18n="trace.collapseAll"></button>
+              </div>
+              <div class="trace-hidden-note" id="trace-hidden-note" hidden><span data-icon="info"></span><span id="trace-hidden-count"></span></div>
+              <div class="waterfall">
+                <div class="waterfall-inner">
+                  <div class="wf-head">
+                    <div><span data-i18n="trace.service"></span>&nbsp;/&nbsp;<span data-i18n="trace.span"></span></div>
+                    <div class="wf-ruler"><span>0ms</span><span>310ms</span><span>620ms</span><span>930ms</span><span>1,240ms</span></div>
+                  </div>
+                  <div class="wf-row" role="button" tabindex="0" aria-selected="false" data-span-name="GET /checkout" data-span-service="checkout" data-span-duration="1.24 s" data-span-duration-ms="1240" data-span-status="ok" data-span-id="7c9d2e4f1a0b3c5d">
+                    <div class="wf-name"><span class="wf-service">checkout</span><span class="wf-op">GET /checkout</span></div>
+                    <div class="wf-timeline"><div class="wf-bar critical" style="left:0%;width:99%"></div></div>
+                  </div>
+                  <div class="wf-row" role="button" tabindex="0" aria-selected="false" data-span-name="auth.verify" data-span-service="auth" data-span-duration="42 ms" data-span-duration-ms="42" data-span-status="ok" data-span-id="7b2d1d0a6e5c9b11">
+                    <div class="wf-name"><span class="wf-indent" style="margin-left:12px">└</span><span class="wf-service">auth</span><span class="wf-op">auth.verify</span></div>
+                    <div class="wf-timeline"><div class="wf-bar c2" style="left:1%;width:3.4%"></div></div>
+                  </div>
+                  <div class="wf-row" role="button" tabindex="0" aria-selected="false" data-span-name="cart.load" data-span-service="cart" data-span-duration="86 ms" data-span-duration-ms="86" data-span-status="ok" data-span-id="9d3b4e5f6a7c8b12">
+                    <div class="wf-name"><span class="wf-indent" style="margin-left:12px">└</span><span class="wf-service">cart</span><span class="wf-op">cart.load</span></div>
+                    <div class="wf-timeline"><div class="wf-bar c3" style="left:5%;width:6.9%"></div></div>
+                  </div>
+                  <div class="wf-row selected" role="button" tabindex="0" aria-selected="true" data-span-name="payments.charge" data-span-service="payments" data-span-duration="612 ms" data-span-duration-ms="612" data-span-status="error" data-span-id="4f8a2c1d9b7e6a30">
+                    <div class="wf-name"><span class="wf-indent" style="margin-left:12px">└</span><span class="wf-service">payments</span><span class="wf-op">payments.charge</span></div>
+                    <div class="wf-timeline"><div class="wf-bar critical error" style="left:14%;width:49.4%"></div></div>
+                  </div>
+                  <div class="wf-row" role="button" tabindex="0" aria-selected="false" data-span-name="payment.authorize" data-span-service="payments" data-span-duration="580 ms" data-span-duration-ms="580" data-span-status="error" data-span-id="e6f7a8b9c0d1e2f3">
+                    <div class="wf-name"><span class="wf-indent" style="margin-left:28px">└</span><span class="wf-service">payments</span><span class="wf-op">payment.authorize</span></div>
+                    <div class="wf-timeline"><div class="wf-bar error" style="left:16%;width:46.8%"></div></div>
+                  </div>
+                  <div class="wf-row" role="button" tabindex="0" aria-selected="false" data-span-name="POST /charge" data-span-service="payments" data-span-duration="540 ms" data-span-duration-ms="540" data-span-status="error" data-span-id="1a2b3c4d5e6f7a8b">
+                    <div class="wf-name"><span class="wf-indent" style="margin-left:44px">└</span><span class="wf-service">payments</span><span class="wf-op">POST /charge</span></div>
+                    <div class="wf-timeline"><div class="wf-bar error" style="left:18%;width:43.5%"></div></div>
+                  </div>
+                  <div class="wf-row" role="button" tabindex="0" aria-selected="false" data-span-name="inventory.reserve" data-span-service="inventory" data-span-duration="92 ms" data-span-duration-ms="92" data-span-status="ok" data-span-id="c4d5e6f7a8b9c0d1">
+                    <div class="wf-name"><span class="wf-indent" style="margin-left:12px">└</span><span class="wf-service">inventory</span><span class="wf-op">inventory.reserve</span></div>
+                    <div class="wf-timeline"><div class="wf-bar c4" style="left:68%;width:7.4%"></div></div>
+                  </div>
+                  <div class="wf-row" role="button" tabindex="0" aria-selected="false" data-span-name="order.save" data-span-service="checkout" data-span-duration="74 ms" data-span-duration-ms="74" data-span-status="ok" data-span-id="2b3c4d5e6f7a8b9c">
+                    <div class="wf-name"><span class="wf-indent" style="margin-left:12px">└</span><span class="wf-service">checkout</span><span class="wf-op">order.save</span></div>
+                    <div class="wf-timeline"><div class="wf-bar critical" style="left:78%;width:6%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div data-tab-panel="trace:flame" hidden>
+              <div class="flame-wrap">
+                <div class="notice" style="margin-bottom:12px"><span data-icon="info"></span><span data-i18n="trace.flameHint"></span></div>
+                <div class="flame-row"><div class="flame-block c2" style="width:100%">GET /checkout · 1.24s</div></div>
+                <div class="flame-row">
+                  <div class="flame-block c3" style="width:7%">auth</div>
+                  <div class="flame-block c4" style="width:14%">cart</div>
+                  <div class="flame-block error" style="width:58%">payments.charge</div>
+                  <div class="flame-block c2" style="width:19%">order.save</div>
+                </div>
+                <div class="flame-row" style="padding-left:22%">
+                  <div class="flame-block error" style="width:41%">payment.authorize</div>
+                  <div class="flame-block error" style="width:11%">POST /charge</div>
+                  <div class="flame-block c4" style="width:8%">inventory</div>
+                </div>
+                <div class="flame-row" style="padding-left:63%">
+                  <div class="flame-block" style="width:22%">http.client</div>
+                </div>
+              </div>
+            </div>
+
+            <div data-tab-panel="trace:critical" hidden>
+              <div class="critical-list">
+                <div class="notice info" style="margin-bottom:8px"><span data-icon="info"></span><span data-i18n="trace.criticalSub"></span></div>
+                <div class="critical-row"><span class="critical-name">GET /checkout</span><div><div class="critical-bar" style="width:100%"></div></div><span class="critical-duration">1.24 s</span></div>
+                <div class="critical-row"><span class="critical-name">payments.charge</span><div><div class="critical-bar" style="width:49%"></div></div><span class="critical-duration">612 ms</span></div>
+                <div class="critical-row"><span class="critical-name">payment.authorize</span><div><div class="critical-bar" style="width:47%"></div></div><span class="critical-duration">580 ms</span></div>
+                <div class="critical-row"><span class="critical-name">order.save</span><div><div class="critical-bar" style="width:6%"></div></div><span class="critical-duration">74 ms</span></div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="card span-detail" id="span-detail" aria-label="Span details">
+            <div class="span-detail-header">
+              <div class="eyebrow" style="margin-bottom:5px"><span data-i18n="trace.spanDetail"></span></div>
+              <h2 class="span-detail-name" id="span-detail-name">payments.charge</h2>
+              <div class="span-detail-meta">
+                <span class="badge outline" id="span-detail-service">payments</span>
+                <span class="badge danger" id="span-detail-status" data-i18n="trace.statusError"></span>
+                <span class="badge" id="span-detail-duration">612 ms</span>
+              </div>
+            </div>
+            <div class="span-detail-body">
+              <div class="span-section">
+                <h3 class="span-section-title" data-i18n="trace.metadata"></h3>
+                <dl class="kv-list">
+                  <dt data-i18n="trace.traceId"></dt><dd>4bf92f35…4736</dd>
+                  <dt data-i18n="trace.spanId"></dt><dd id="span-detail-id">4f8a2c1d9b7e6a30</dd>
+                  <dt data-i18n="trace.parentSpan"></dt><dd>7c9d2e4f1a0b3c5d</dd>
+                  <dt data-i18n="trace.started"></dt><dd>14:31:08.640</dd>
+                </dl>
+              </div>
+              <div class="span-section">
+                <h3 class="span-section-title" data-i18n="trace.attributes"></h3>
+                <dl class="kv-list">
+                  <dt>http.method</dt><dd>POST</dd>
+                  <dt>http.route</dt><dd>/payments/charge</dd>
+                  <dt>rpc.system</dt><dd>grpc</dd>
+                  <dt>error</dt><dd>true</dd>
+                  <dt>error.message</dt><dd>upstream timeout after 3000ms</dd>
+                </dl>
+              </div>
+              <div class="span-section">
+                <h3 class="span-section-title" data-i18n="trace.events"></h3>
+                <div class="event-item"><span class="event-time">0 ms</span><span data-i18n="trace.event1"></span></div>
+                <div class="event-item"><span class="event-time">4 ms</span><span data-i18n="trace.event2"></span></div>
+                <div class="event-item"><span class="event-time">612 ms</span><span data-i18n="trace.event3"></span></div>
+              </div>
+              <div class="span-section" style="display:flex;gap:7px;flex-wrap:wrap">
+                <a class="btn sm primary" href="logs.html"><span data-icon="list"></span><span data-i18n="trace.openLogs"></span></a>
+                <button class="btn sm" type="button" data-action="open-explore"><span data-icon="compass"></span><span data-i18n="trace.openExplore"></span></button>
+              </div>
+            </div>
+          </aside>
+
+          <section class="card trace-correlated-card" aria-label="Correlated logs">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="trace.correlatedLogs"></h2>
+              <p class="card-subtitle" data-i18n="trace.correlatedSub"></p>
+            </div>
+            <a class="btn sm" href="logs.html"><span data-icon="list"></span><span data-i18n="trace.correlatedAction"></span></a>
+          </div>
+          <div class="result-table-wrap">
+            <table class="data-table">
+              <thead><tr><th style="width:96px" data-i18n="logs.time"></th><th style="width:84px" data-i18n="logs.severityCol"></th><th style="width:108px" data-i18n="logs.serviceCol"></th><th data-i18n="logs.messageCol"></th></tr></thead>
+              <tbody>
+                <tr><td class="mono nowrap">14:30:58.412</td><td><span class="badge danger">ERROR</span></td><td>checkout</td><td><div class="log-message">payment timeout after 3000ms (route=/checkout)</div></td></tr>
+                <tr><td class="mono nowrap">14:30:58.415</td><td><span class="badge danger">ERROR</span></td><td>payments</td><td><div class="log-message">upstream 504 from payment gateway</div></td></tr>
+                <tr><td class="mono nowrap">14:30:58.421</td><td><span class="badge warning">WARN</span></td><td>checkout</td><td><div class="log-message">retry budget exhausted for charge</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
