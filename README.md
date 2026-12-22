@@ -156,7 +156,7 @@ pnpm build
 - 官方 UI 继续保留在 `/`，无需修改 Pitot 自身路由。
 - 必须同源部署，登录 Cookie 才能被 `/api/*` 请求携带。
 
-当前独立部署域名和快速获取登录链接的方法见 [`docs/login-link.md`](docs/login-link.md)。
+独立部署时获取登录链接的方法见 [`docs/login-link.md`](docs/login-link.md)。
 
 ## 构建与拆包
 
